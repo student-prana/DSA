@@ -1,29 +1,12 @@
 class Solution {
-    public boolean isalphanum(char c){
-        return Character.isLetterOrDigit( c);
-    }
     public boolean isPalindrome(String s) {
-        int st=0,end=s.length()-1;
-        while(st<end){
-            if(!isalphanum (s.charAt(st))){
-                st++;
-                continue;
-            }
-            if(!isalphanum (s.charAt(end))){
-                end--;
-                continue;
-
-
-            }
-            if(Character.toLowerCase(s.charAt(st))!=Character.toLowerCase(s.charAt(end))){
+      String str= s.toLowerCase().replaceAll("[^a-z0-9]","");
+        for(int i=0;i<str.length()/2;i++){
+            int n=str.length();
+            if(str.charAt(i)!=str.charAt(n-1-i)){
                 return false;
             }
-                st++;
-                end--;
-            
-           
         }
         return true;
-        
     }
 }
